@@ -20,4 +20,4 @@ from pyexchange.gdax import GDAXApi
 
 gdax = GDAXApi('https://api.gdax.com', 15.5)
 
-print(gdax.candles('ETH-USD', 60))
+print(gdax.candles('BTC-USD', 60))
