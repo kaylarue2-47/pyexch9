@@ -21,7 +21,7 @@ import dateutil.parser
 import time
 import requests
 import json
-from leverj_ordersigner import sign_order
+from leverj_ordersigner import spot
 from pprint import pformat
 from pymaker import Contract, Address, Transact, Wad
 from pymaker.util import http_response_summary, bytes_to_hexstring
@@ -259,7 +259,7 @@ class LeverjAPI(PyexAPI):
                 'token': orderInstrument['quote']['address'],
                 'instrument': orderInstrument['symbol']
                 }
-        order['signature'] = sign_order(order, orderInstrument, self.api_secret)
+        order['signature'] = spot.sign_order(order, orderInstrument, self.api_secret)
         return order
 
     def place_order(self, pair: str, is_sell: bool, price: Wad, amount: Wad):
